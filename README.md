@@ -1,19 +1,19 @@
-# Кіт і вареники
+# Кіт і вареники (The Cat and the Varenyky)
 
-Весела браузерна гра: кіт краде вареники, поки бабуся не бачить.
+A fun browser game: a cat steals varenyky (Ukrainian dumplings) while Granny isn't looking. The game itself is in Ukrainian.
 
-**Грати:** https://serhii86.github.io/cat-varenyky/
+**Play:** https://serhii86.github.io/cat-varenyky/
 
-## Як грати
+## How to play
 
-- **Рух:** стрілки, а на телефоні ведіть пальцем.
-- **Бали:** хапайте вареники й несіть у кошик. Звичайний дає 1 бал, золотий — 3.
-- **Побачили «!»:** завмріть, бо бабуся зараз обернеться.
-- **Ворухнулися під її поглядом:** прилетить капець, і вареники з лап зникнуть.
-- **Пауза:** кнопка-лапка або клавіша P.
+- **Move:** use the arrow keys, or drag your finger on a phone.
+- **Score:** grab varenyky and carry them to the basket. A regular one is worth 1 point, a golden one 3.
+- **See a "!":** freeze, because Granny is about to turn around.
+- **Move while she is watching:** a slipper comes flying, and you lose the varenyky you were carrying.
+- **Pause:** the paw button or the P key.
 
-Раунд триває 60 секунд. Можна обрати одного з трьох котів.
+A round lasts 60 seconds. You can choose one of three cats.
 
-## Як запустити в себе
+## Run it yourself
 
-Завантажте `index.html` і відкрийте його в браузері. Встановлювати нічого не треба.
+Download `index.html` and open it in a browser. There is nothing to install.

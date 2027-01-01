@@ -19,43 +19,43 @@
   .stat b { display: block; font-size: 24px; color: var(--yellow); font-variant-numeric: tabular-nums; }
   #stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
   canvas { display: block; touch-action: none; }
-  /* кнопки-лапки: pad — подушечка, toe — пальчики, edge — контур */
+  /* paw buttons: pad - main pad, toe - toes, edge - outline */
   #buttons { --pad: #fffaf0; --toe: #f8dba6; --edge: #dfae62; display: flex; gap: 12px; }
   #buttons button {
     position: relative; width: 64px; aspect-ratio: 1; padding: 0; border: 0; background: none; border-radius: 40%; font: inherit;
-    pointer-events: none;            /* порожні кутики квадрата не натискаються… */
+    pointer-events: none;            /* the empty corners of the square are not clickable... */
     -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   }
-  #buttons .hit { pointer-events: visible; cursor: pointer; fill: transparent; stroke: transparent; stroke-width: 7; }  /* …а вся лапка — так */
+  #buttons .hit { pointer-events: visible; cursor: pointer; fill: transparent; stroke: transparent; stroke-width: 7; }  /* ...but the whole paw is */
   #buttons .look { transform-origin: 50px 60px; transition: transform .12s ease-out; }
   #buttons .toe { transition: transform .16s ease-out; }
   #buttons .toe ellipse { fill: var(--toe); stroke: var(--edge); stroke-width: 2.5; }
   #buttons .pad { fill: var(--pad); stroke: var(--edge); stroke-width: 2.5; }
   @media (hover: hover) { #buttons button:hover .toe { transform: translate(var(--dx), var(--dy)); } }
   #buttons button:focus-visible .toe { transform: translate(var(--dx), var(--dy)); }
-  #buttons button:active .look { transform: scale(.9); transition-duration: .04s; }  /* стискається миттєво, відпускає плавно */
+  #buttons button:active .look { transform: scale(.9); transition-duration: .04s; }  /* squeezes instantly, releases smoothly */
   #menuCat { touch-action: auto; width: 110px; margin: 0 auto; }
   @media (max-height: 420px) { #menuCat { display: none; } }
-  #buttons button[hidden] { display: block; visibility: hidden; }  /* місце лишається, щоб панель не стрибала */
+  #buttons button[hidden] { display: block; visibility: hidden; }  /* keeps its space so the panel doesn't jump */
   #soundButton.off .soundIsOn, #soundButton:not(.off) .soundIsOff { display: none; }
   #buttons svg { display: block; width: 100%; height: 100%; overflow: visible; }
   body:not(.paused) .catPlays, body.paused .catSleeps { display: none !important; }
-  /* підказка під кнопкою */
+  /* tooltip under the button */
   #buttons button[aria-label]::after {
     content: attr(aria-label); position: absolute; z-index: 5; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
     padding: 5px 12px; white-space: nowrap; font-size: 15px; font-weight: bold; color: var(--ink); background: var(--cream);
     border: 3px solid var(--ink); border-radius: 10px; pointer-events: none; display: none;
   }
-  #buttons #soundButton::after { left: auto; right: 0; transform: none; }  /* щоб не вилазила за край екрана */
+  #buttons #soundButton::after { left: auto; right: 0; transform: none; }  /* so it doesn't stick out past the screen edge */
   @media (hover: hover) { #buttons button[aria-label]:hover::after { display: block; } }
   #buttons button[aria-label]:focus-visible::after { display: block; }
   @media (max-width: 480px) {
     #hud { gap: 6px; padding: 6px 8px; } #buttons { gap: 6px; } .stat { min-width: 50px; }
   }
-  @media (max-width: 480px), (max-height: 420px) { #buttons button { width: 52px; } }  /* на телефоні лапки трохи менші */
+  @media (max-width: 480px), (max-height: 420px) { #buttons button { width: 52px; } }  /* paws are slightly smaller on phones */
   @media (max-width: 359px) {
     #hud { gap: 4px; padding: 6px; } .stat { min-width: 44px; } #buttons { gap: 4px; }
-    #buttons button { width: 44px; pointer-events: auto; cursor: pointer; }  /* тут натискається весь квадрат, щоб легше влучити */
+    #buttons button { width: 44px; pointer-events: auto; cursor: pointer; }  /* here the whole square is clickable, so it's easier to hit */
   }
   body.paused * { animation-play-state: paused !important; }
   #timeBox.hurry b { color: #ff8f8f; animation: beat .5s infinite alternate; }
@@ -65,14 +65,14 @@
     background: rgba(58, 31, 61, .55);
   }
   .screen[hidden] { display: none; }
-  /* пауза: затемнена кухня — це одна велика кнопка «продовжити» */
+  /* pause: the dimmed kitchen is one big "resume" button */
   #pauseScreen {
     position: absolute; inset: 0; width: 100%; padding: 0; border: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
     font-family: inherit; font-size: clamp(44px, 15vmin, 88px); font-weight: bold; line-height: 1.1; color: var(--cream); background: rgba(58, 31, 61, .45);
     text-shadow: 0 4px 0 var(--ink), 0 0 10px var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   }
   body.paused #pauseScreen { display: flex; }
-  #exitScreen:not([hidden]) ~ #pauseScreen { display: none; }  /* вікно виходу важливіше за напис */
+  #exitScreen:not([hidden]) ~ #pauseScreen { display: none; }  /* the exit window takes priority over the pause text */
   #pauseScreen:focus-visible { outline-offset: -6px; }
   #pauseCat { width: clamp(130px, 48vmin, 300px); touch-action: manipulation; }
   .card {
@@ -91,7 +91,7 @@
   }
   .big:hover { background: #ffd970; }
   .big:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
-  /* вікно щойно з'явилося, і кнопки ще не діють: вони блідіші й не вдавлюються */
+  /* the window has just appeared and its buttons don't work yet: they are paler and don't press in */
   .guarded .big { opacity: .55; }
   .guarded .big:active { transform: none; box-shadow: 0 5px 0 var(--ink); }
   .big.second { background: #fff; font-size: 18px; }
@@ -130,7 +130,7 @@
   <div class="stat" id="timeBox">Час<b id="time">60</b></div>
   <div class="stat">Рекорд<b id="best">0</b></div>
   <div id="buttons">
-    <!-- малюнки лапок додає код із розділу «КНОПКИ-ЛАПКИ» -->
+    <!-- the paw drawings are added by the code in the "PAW BUTTONS" section -->
     <button id="menuButton" aria-label="Меню" hidden></button>
     <button id="pauseButton" aria-label="Пауза" hidden></button>
     <button id="soundButton" aria-label="Вимкнути звук"></button>
@@ -190,25 +190,25 @@
 <script>
 "use strict";
 
-// ===== НАЛАШТУВАННЯ: ці числа можна сміливо міняти =====
-const ROUND_SECONDS = 60;   // скільки триває раунд
-const CAT_SPEED = 340;      // швидкість кота
-const MAX_CARRY = 5;        // скільки вареників кіт може нести
-const STUN_SECONDS = 2;     // скільки кіт «бачить зірочки»
+// ===== SETTINGS: feel free to change these numbers =====
+const ROUND_SECONDS = 60;   // how long a round lasts
+const CAT_SPEED = 340;      // cat speed
+const MAX_CARRY = 5;        // how many varenyky the cat can carry
+const STUN_SECONDS = 2;     // how long the cat "sees stars"
 
 const INK = "#3a1f3d";
-const WALL = 210;           // висота стіни на малюнку
+const WALL = 210;           // wall height in the drawing
 const $ = id => document.getElementById(id);
 const canvas = $("canvas"), stage = $("stage");
-let ctx = canvas.getContext("2d");   // «пензлик»: зазвичай малює гру, а для карток — портрети котів
+let ctx = canvas.getContext("2d");   // the "brush": usually draws the game, but also the cat portraits for the cards
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
-// ===== КНОПКИ-ЛАПКИ (зразки всіх кольорів — у файлі icons.html) =====
+// ===== PAW BUTTONS (samples of all colors are in icons.html) =====
 {
   const FUR = "#f58a2b", LIGHT = "#ffe0b0", RED = "#d8343f";
-  // малюнки мають центр у точці 0,0 — це середина великої подушечки (її радіус 32)
+  // the drawings are centered at 0,0, the middle of the main pad (its radius is 32)
   const head = `
     <path d="M-22 1L-20-23-5-13.500H5L20-23 22 1z" fill="${FUR}" stroke="${INK}" stroke-width="2"/>
     <ellipse cy="4" rx="24" ry="19" fill="${FUR}" stroke="${INK}" stroke-width="2"/>
@@ -224,20 +224,20 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
     <path d="M-25 0L0-25 25 0z" fill="${RED}" stroke="${INK}" stroke-width="2.200"/>
     <path d="M-8.500 22V4l5 3.500h7l5-3.500v18z" fill="${INK}"/>
     <circle cx="-3.500" cy="12" r="1.700" fill="#ffc83d"/><circle cx="3.500" cy="12" r="1.700" fill="#ffc83d"/>`;
-  // гра триває: котик спить
+  // game running: the cat sleeps
   const sleeps = `<g class="catSleeps">${head}
     <path d="M-16 0q5 5.500 10 0M6 0q5 5.500 10 0" stroke="${INK}" stroke-width="2.800"/>
     <path d="M-4 13.500q4 3 8 0" stroke="${INK}" stroke-width="2"/>
     <circle cx="10" cy="13" r="7.500" fill="#bfe9f7" stroke="#3f86a8" stroke-width="1.800"/>
     <path d="M6.500 11.500q1-2.500 3.500-3" stroke="#fff" stroke-width="2"/></g>`;
-  // пауза: котик грає з клубочком
+  // paused: the cat plays with a ball of yarn
   const plays = `<g class="catPlays">${head}
     <circle cx="-10.500" cy="0" r="6.800" fill="#fff" stroke="${INK}" stroke-width="1.600"/><circle cx="10.500" cy="0" r="6.800" fill="#fff" stroke="${INK}" stroke-width="1.600"/>
     <circle cx="-8.500" cy="1.500" r="3.600" fill="${INK}"/><circle cx="12.500" cy="1.500" r="3.600" fill="${INK}"/>
     <path d="M-5 12.500q2.500 3.500 5 0q2.500 3.500 5 0" stroke="${INK}" stroke-width="2"/>
     <circle cx="16" cy="18" r="9.500" fill="#ff4f5e" stroke="${INK}" stroke-width="1.800"/>
     <path d="M9.500 14.500q8 0 12 9.500M13 10.500q8 2 11 9.500M9 20q4 1 6 6" stroke="#fff4d9" stroke-width="1.800"/></g>`;
-  // звук є: котик нявчить; звуку немає: мордочка перекреслена
+  // sound on: the cat meows; sound off: the face is crossed out
   const loud = `<g class="soundIsOn"><g transform="scale(.9)">${head}${dots}
     <ellipse cy="15.500" rx="6" ry="6.500" fill="${RED}" stroke="${INK}" stroke-width="2"/></g>
     <path d="M25.500-5q4.500 7 0 14M-25.500-5q-4.500 7 0 14" stroke="${RED}" stroke-width="3"/></g>`;
@@ -245,7 +245,7 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
     <path d="M-4.500 14h9" stroke="${INK}" stroke-width="2.200"/>
     <path d="M-21 21L21-21" stroke="#fff" stroke-width="9"/><path d="M-21 21L21-21" stroke="${RED}" stroke-width="5"/></g>`;
 
-  // чотири пальчики дугою; dx, dy — куди кожен відсувається при наведенні
+  // four toes in an arc; dx, dy - where each one moves on hover
   const toes = [-63, -22, 22, 63].map(angle => {
     const a = angle * Math.PI / 180, outX = Math.sin(a), outY = -Math.cos(a);
     const x = (50 + outX * 44.5).toFixed(1), y = (66 + outY * 44.5).toFixed(1);
@@ -265,7 +265,7 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
   $("soundButton").innerHTML = paw(loud + quiet);
 }
 
-// ===== РОЗМІР ЕКРАНА =====
+// ===== SCREEN SIZE =====
 let W = 960, H = 600, scale = 1, dpr = 1;
 let clock = 0;
 const cat = { x: 200, y: 500, face: 1, moving: false, carry: [], stun: 0 };
@@ -285,14 +285,14 @@ function layout() {
   cat.x = clamp(cat.x * W / oldW, 40, W - 40);
   cat.y = clamp(cat.y * H / oldH, WALL + 70, H - 15);
 }
-new ResizeObserver(() => { layout(); draw(); }).observe(stage);  // зміна розміру стирає полотно, тож одразу малюємо знову
+new ResizeObserver(() => { layout(); draw(); }).observe(stage);  // resizing clears the canvas, so redraw right away
 
-// ===== КЕРУВАННЯ =====
+// ===== CONTROLS =====
 const keys = new Set();
-let finger = null;          // куди показує палець (або мишка)
+let finger = null;          // where the finger (or mouse) is pointing
 const ARROWS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
 addEventListener("keydown", e => {
-  if (!$("catScreen").hidden) return;   // тут стрілки перемикають картки
+  if (!$("catScreen").hidden) return;   // here the arrow keys switch between cards
   if (ARROWS.includes(e.key)) { keys.add(e.key); e.preventDefault(); }
 });
 addEventListener("keyup", e => keys.delete(e.key));
@@ -303,13 +303,13 @@ function setFinger(e) {
   finger = { id: e.pointerId, x: (e.clientX - box.left) / scale, y: (e.clientY - box.top) / scale };
 }
 canvas.addEventListener("pointerdown", e => {
-  if (finger || e.button !== 0) return;   // 0 — ліва кнопка мишки або дотик
+  if (finger || e.button !== 0) return;   // 0 - left mouse button or touch
   try { canvas.setPointerCapture(e.pointerId); } catch {}
   setFinger(e);
 });
 canvas.addEventListener("pointermove", e => {
   if (!finger || finger.id !== e.pointerId) return;
-  if (e.buttons & 1) setFinger(e); else finger = null;   // ліву кнопку вже відпустили — кіт зупиняється
+  if (e.buttons & 1) setFinger(e); else finger = null;   // the left button is already released, so the cat stops
 });
 for (const type of ["pointerup", "pointercancel"])
   canvas.addEventListener(type, e => { if (finger && finger.id === e.pointerId) finger = null; });
@@ -321,7 +321,7 @@ function moveCat(dt) {
   let dy = keys.has("ArrowDown") - keys.has("ArrowUp");
   let step = (CAT_SPEED - cat.carry.length * 18) * dt;
   if (!dx && !dy && finger) {
-    // якщо палець там, куди кіт не дістане (стільниця, край), біжимо до найближчої доступної точки
+    // if the finger is somewhere the cat can't reach (counter, edge), run to the nearest reachable point
     dx = clamp(finger.x, 40, W - 40) - cat.x;
     dy = clamp(finger.y, WALL + 70, H - 15) - cat.y;
     const far = Math.hypot(dx, dy);
@@ -337,8 +337,8 @@ function moveCat(dt) {
   cat.moving = Math.hypot(cat.x - oldX, cat.y - oldY) > 0.01;
 }
 
-// ===== МАЛЮВАННЯ: помічники =====
-// старі браузери не вміють малювати прямокутник із круглими кутами — навчаємо їх
+// ===== DRAWING: helpers =====
+// old browsers can't draw a rectangle with rounded corners, so we teach them
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
@@ -360,9 +360,9 @@ const box = (x, y, w, h, r, fill, line) => shape(fill, () => ctx.roundRect(x, y,
 const poly = (points, fill, line) => shape(fill, () => { points.forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); }, line);
 function shadow(x, y, rx) { oval(x, y, rx, rx * 0.28, "rgba(58,31,61,.25)", 0); }
 
-// ===== ДЕНЬ І НІЧ =====
-// Час доби беремо з таймера раунду: progress() = 0 — день, 1 — глибока ніч.
-// Кожен рядок: момент раунду, колір неба вгорі, колір неба внизу (червоний, зелений, синій)
+// ===== DAY AND NIGHT =====
+// The time of day comes from the round timer: progress() = 0 is day, 1 is deep night.
+// Each row: moment of the round, sky color at the top, sky color at the bottom (red, green, blue)
 const SKY = [
   [0.00, [150, 217, 242], [190, 234, 246]],
   [0.25, [150, 217, 242], [200, 232, 236]],
@@ -371,9 +371,9 @@ const SKY = [
   [0.75, [27, 32, 82], [58, 58, 122]],
   [1.00, [17, 21, 62], [42, 46, 105]],
 ];
-const NIGHT_DARKNESS = 0.38;   // наскільки темніє кухня вночі (0 — зовсім ні)
+const NIGHT_DARKNESS = 0.38;   // how dark the kitchen gets at night (0 - not at all)
 
-// плавний перехід від 0 до 1, поки момент p іде від a до b
+// smooth transition from 0 to 1 while moment p goes from a to b
 function ease(p, a, b) { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
 function skyColor(p, row) {
@@ -392,12 +392,12 @@ function drawWindow(wx) {
   const sky = ctx.createLinearGradient(0, 52, 0, 156);
   sky.addColorStop(0, skyColor(p, 1)); sky.addColorStop(1, skyColor(p, 2));
   ctx.fillStyle = sky; ctx.fillRect(wx - 52, 52, 104, 104);
-  // зорі проступають поступово і мерехтять
+  // the stars fade in gradually and twinkle
   const night = ease(p, 0.6, 0.82);
   STARS.forEach(([x, y], i) => {
     oval(wx + x, y, 2.2, 2.2, `rgba(255,250,220,${night * (0.75 + 0.25 * Math.sin(clock * 3 + i * 2))})`, 0);
   });
-  // сонце сідає, потім сходить місяць
+  // the sun sets, then the moon rises
   const down = ease(p, 0.1, 0.72);
   oval(wx + 22 + down * 6, 82 + down * 92, 13 + down * 3, 13 + down * 3, `rgb(255,${Math.round(200 - down * 90)},61)`, 0);
   const moonY = 176 - 92 * ease(p, 0.6, 0.88);
@@ -405,20 +405,20 @@ function drawWindow(wx) {
   oval(wx - 26, moonY, 14, 14, "#fff1bd", 0);
   for (const [x, y, r] of [[-5, -4, 3], [4, 3, 4], [-3, 7, 2]]) oval(wx - 26 + x, moonY + y, r, r, "#e6d08f", 0);
   ctx.restore();
-  // рама
+  // frame
   box(wx - 52, 52, 104, 104, 8, null);
   shape(null, () => { ctx.moveTo(wx, 52); ctx.lineTo(wx, 156); ctx.moveTo(wx - 52, 104); ctx.lineTo(wx + 52, 104); });
 }
 
-// Темніє лише тло. Кота, бабусю й вареники малюємо пізніше, тому вони лишаються яскравими
+// Only the background gets darker. The cat, Granny and the varenyky are drawn later, so they stay bright
 function drawDarkness(wx) {
   const dark = NIGHT_DARKNESS * ease(progress(), 0.4, 0.85);
   if (dark <= 0) return;
   ctx.fillStyle = `rgba(24,20,74,${dark})`;
-  // усе, крім вікна
+  // everything except the window
   ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(wx - 52, 52, 104, 104, 8);
   ctx.fill("evenodd");
-  // на вузькому екрані каструля і стільниця заходять на вікно — затемнюємо і цей шматочок
+  // on a narrow screen the pot and the counter overlap the window, so darken that piece too
   ctx.save();
   ctx.beginPath(); ctx.roundRect(wx - 52, 52, 104, 104, 8); ctx.clip();
   ctx.beginPath();
@@ -429,37 +429,37 @@ function drawDarkness(wx) {
   ctx.restore();
 }
 
-// ===== КУХНЯ =====
+// ===== KITCHEN =====
 function drawKitchen() {
   ctx.fillStyle = "#3a9d98"; ctx.fillRect(0, 0, W, WALL);
-  // вишитий рушник уздовж стіни
+  // embroidered towel along the wall
   ctx.fillStyle = "#fff4d9"; ctx.fillRect(0, 0, W, 26);
   for (let x = 12; x < W + 12; x += 24) {
     ctx.fillStyle = "#d8343f";
     ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x + 9, 13); ctx.lineTo(x, 22); ctx.lineTo(x - 9, 13); ctx.fill();
     ctx.fillStyle = INK; ctx.fillRect(x + 10, 11, 4, 4);
   }
-  // вікно
+  // window
   const wx = W * 0.13;
   drawWindow(wx);
-  // полиця з банками
+  // shelf with jars
   const sx = W * 0.87;
   ["#d8343f", "#7bb342", "#ffc83d"].forEach((c, i) => {
     box(sx - 50 + i * 35, 76, 28, 40, 6, c);
     box(sx - 48 + i * 35, 68, 24, 10, 3, "#fff4d9");
   });
   box(sx - 62, 116, 124, 12, 4, "#a5653a");
-  // підлога
+  // floor
   ctx.fillStyle = "#ffe7b8"; ctx.fillRect(0, WALL, W, H - WALL);
   ctx.fillStyle = "#f6d294";
   for (let r = 0; WALL + r * 65 < H; r++)
     for (let c = r % 2; c * 65 < W; c += 2) ctx.fillRect(c * 65, WALL + r * 65, 65, 65);
   ctx.fillStyle = "#a5653a"; ctx.fillRect(0, WALL - 8, W, 14);
-  // стільниця, за якою працює бабуся
+  // the counter where Granny works
   box(W / 2 - 205, WALL - 48, 410, 88, 8, "#c77f45");
   box(W / 2 - 215, WALL - 62, 430, 22, 8, "#fff4d9");
   for (const x of [-190, -60, 70]) box(W / 2 + x, WALL - 30, 120, 58, 6, "#dd9a5c", 3);
-  // каструля
+  // pot
   box(W / 2 - 185, WALL - 104, 84, 46, 8, "#5b7fc7");
   oval(W / 2 - 143, WALL - 104, 42, 9, "#dfe9ff");
   for (let i = 0; i < 3; i++) {
@@ -469,8 +469,8 @@ function drawKitchen() {
   drawDarkness(wx);
 }
 
-// ===== КІТ =====
-// Породи відрізняються лише виглядом. body і head — півширина й піввисота тулуба та голови
+// ===== CAT =====
+// Breeds differ only in looks. body and head are the half-width and half-height of the torso and head
 const BREEDS = {
   common: { fur: "#f58a2b", light: "#ffe0b0", dark: "#c9601a", eyes: "#fff", nose: "#e8607a", body: [31, 16], head: [26, 23], tail: 8, ears: "up", stripes: true },
   scottish: { fur: "#e9b95a", light: "#fff1cf", dark: "#a8742c", eyes: "#8fd07a", nose: "#c9604a", body: [35, 22], head: [29, 25], tail: 12, ears: "folded", tipped: true },
@@ -482,7 +482,7 @@ function drawCat(statue) {
   drawCatFigure({ x: cat.x, y: cat.y, face: cat.face, moving: cat.moving, dizzy: cat.stun > 0 && granny.state !== "throw", statue, breed: BREEDS[breedName] });
 }
 
-// still — нерухомий портрет для карток, asleep — кіт лежить і спить
+// still - a motionless portrait for the cards, asleep - the cat is lying down and sleeping
 function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asleep, breed }) {
   const run = moving ? clock * 18 : 0;
   const fur = statue ? "#c9c6cf" : breed.fur, light = statue ? "#e6e4ea" : breed.light, dark = statue ? "#a5a1ad" : breed.dark;
@@ -495,7 +495,7 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asl
   ctx.scale(face, 1);
   if (dizzy) ctx.rotate(Math.sin(clock * 10) * 0.12);
   ctx.translate(0, -Math.abs(Math.sin(run)) * 7);
-  // хвіст
+  // tail
   const wag = statue || still ? 0 : Math.sin(clock * 5) * 10;
   for (const [color, width] of [[INK, breed.tail + 7], [fur, breed.tail]]) {
     ctx.beginPath(); ctx.moveTo(-24, -20);
@@ -503,7 +503,7 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asl
     else ctx.quadraticCurveTo(-56, -22, -46 + wag, -62);
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.stroke();
   }
-  // лапи, тулуб
+  // paws, torso
   for (const [x, phase] of asleep ? [] : [[-18, 0], [-6, 2], [10, 3.1], [22, 5]])
     oval(x + Math.sin(run + phase) * (moving ? 8 : 0), -5, 8, 7, light, 3);
   const bodyY = -6 - bodyH;
@@ -514,10 +514,10 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asl
     ctx.stroke();
   };
   if (breed.stripes) marks([[-22, -31, -23, -19], [-13, -34, -15, -18], [-4, -35, -6, -18]], 5);
-  // шиншила: кінчики шерсті на спині темніші
+  // chinchilla: the fur tips on the back are darker
   if (breed.tipped) marks([[-28, -36, -30, -32], [-22, -42, -24, -36], [-15, -45, -17, -39], [-8, -46, -10, -40], [-22, -31, -24, -27], [-14, -34, -16, -29], [-6, -35, -8, -30]], 2.5);
-  // голова
-  if (asleep) for (const x of [14, 44]) oval(x, -5, 11, 7, light, 3);   // голова лежить на лапках
+  // head
+  if (asleep) for (const x of [14, 44]) oval(x, -5, 11, 7, light, 3);   // the head rests on the paws
   ctx.translate(asleep ? 28 : 20, asleep ? -29 : -52);
   if (breed.ears === "up") {
     poly([[-23, -8], [-21, -38], [-4, -20]], fur);
@@ -526,7 +526,7 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asl
     poly([[-29, -10], [-25, -33], [-8, -22]], fur);
     poly([[29, -10], [25, -33], [8, -22]], fur);
   }
-  // круглі щоки: спершу контур, потім заливка, щоб щоки злилися з головою
+  // round cheeks: outline first, then fill, so the cheeks blend into the head
   if (breed.cheeks) for (const s of [-1, 1]) oval(s * 20, 9, 16, 14, fur);
   oval(0, 0, headW, headH, fur);
   if (breed.cheeks) {
@@ -535,7 +535,7 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asl
   }
   if (breed.stripes) marks([[-6, -19, -5, -14], [2, -20, 2, -14], [10, -19, 9, -14]], 3.5);
   if (breed.tipped) marks([[-4, -21, -4, -17], [2, -22, 2, -17], [8, -21, 8, -17]], 2.5);
-  // загнуті вуха лежать на голові кінчиками вперед
+  // folded ears lie on the head with the tips forward
   if (breed.ears === "folded") for (const s of [-1, 1]) shape(fur, () => {
     ctx.moveTo(s * 7, -25);
     ctx.quadraticCurveTo(s * 25, -33, s * 30, -9);
@@ -560,7 +560,7 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asl
   ctx.restore();
 }
 
-// портрет кота на окремому маленькому полотні (картка вибору, фінал або пауза)
+// cat portrait on a separate small canvas (selection card, final screen or pause)
 function drawPortrait(target, name, asleep = false) {
   const gameCtx = ctx;
   ctx = target.getContext("2d");
@@ -572,8 +572,8 @@ function drawPortrait(target, name, asleep = false) {
   ctx = gameCtx;
 }
 
-// ===== ВАРЕНИКИ =====
-// fx, fy — місце табуретки на підлозі (0 — лівий/верхній край, 1 — правий/нижній)
+// ===== VARENYKY =====
+// fx, fy - position of the stool on the floor (0 - left/top edge, 1 - right/bottom)
 const SPOTS = [
   { fx: 0.14, fy: 0.28 }, { fx: 0.86, fy: 0.25 }, { fx: 0.36, fy: 0.5 },
   { fx: 0.66, fy: 0.55 }, { fx: 0.88, fy: 0.88 }, { golden: true },
@@ -586,7 +586,7 @@ function resetSpots() {
 resetSpots();
 
 function spotPlace(s) {
-  if (s.golden) return { x: W / 2 + 150, y: WALL + 80 };  // біля стільниці, поруч із бабусею
+  if (s.golden) return { x: W / 2 + 150, y: WALL + 80 };  // by the counter, next to Granny
   return { x: s.fx * W, y: WALL + 110 + s.fy * (H - WALL - 130) };
 }
 const basketPlace = () => ({ x: W * 0.13, y: H - 35 });
@@ -655,8 +655,8 @@ function drawCarried() {
     drawVarenyk(cat.x + cat.face * 18 + Math.sin(clock * 8 + i) * i, cat.y - 98 - i * 15, 0.85, value === 3));
 }
 
-// ===== БАБУСЯ =====
-// Стани: back — ліпить вареники, warn — зараз обернеться, look — дивиться, throw — летить капець, angry — свариться
+// ===== GRANNY =====
+// States: back - making varenyky, warn - about to turn around, look - watching, throw - slipper in flight, angry - scolding
 const granny = { state: "back", left: 3, turn: 0, slipper: 0 };
 const watching = () => granny.state !== "back" && granny.state !== "warn";
 
@@ -670,15 +670,15 @@ resetGranny();
 function updateGranny(dt) {
   granny.left -= dt;
   granny.age += dt;
-  granny.turn = clamp(granny.turn + (watching() ? 1 : -1) * dt * 7, 0, 1);  // плавний поворот
-  // чверть секунди на реакцію, а далі будь-який рух помітно
+  granny.turn = clamp(granny.turn + (watching() ? 1 : -1) * dt * 7, 0, 1);  // smooth turn
+  // a quarter of a second to react, after that any movement is noticed
   if (granny.state === "look" && granny.age > 0.25 && cat.moving) {
-    cat.stun = STUN_SECONDS + 0.45;   // кіт завмирає з переляку, поки летить капець
+    cat.stun = STUN_SECONDS + 0.45;   // the cat freezes in fright while the slipper is flying
     cat.moving = false;
     setGranny("throw", 0.45);
   }
   if (granny.left > 0) return;
-  if (granny.state === "back") setGranny("warn", 0.9 - 0.3 * progress());  // під кінець обертається різкіше
+  if (granny.state === "back") setGranny("warn", 0.9 - 0.3 * progress());  // turns around faster towards the end
   else if (granny.state === "warn") setGranny("look", rand(1.3, 2.3));
   else if (granny.state === "throw") { cat.carry = []; setGranny("angry", 1.1); }
   else setGranny("back", rand(2.2, 4.5));
@@ -692,12 +692,12 @@ function drawGranny() {
   shadow(0, 0, 58);
   ctx.scale(Math.max(0.08, Math.abs(granny.turn * 2 - 1)), 1);
   const knead = front ? 0 : Math.sin(clock * 9) * 4;
-  // ноги в капцях
+  // legs in slippers
   for (const s of [-1, 1]) {
     box(s * 20 - 8, -28, 16, 24, 4, "#f7c9a3", 3);
     if (!(granny.state === "throw" && s === 1)) oval(s * 22, -4, 17, 8, "#4f79c9", 3);
   }
-  // сукня і фартух
+  // dress and apron
   poly([[-34, -112], [34, -112], [56, -22], [-56, -22]], "#8e4fa8");
   for (const [a, b] of [[-42, -34], [40, -38], [-34, -62], [33, -68]]) oval(a, b, 4, 4, "#ffc83d", 0);
   if (front) box(-26, -100, 52, 72, 10, "#fff4d9", 3);
@@ -706,7 +706,7 @@ function drawGranny() {
     oval(-12, -84, 12, 7, "#fff4d9", 3, 0.4); oval(12, -84, 12, 7, "#fff4d9", 3, -0.4);
     poly([[-3, -80], [-14, -50], [-4, -52]], "#fff4d9", 3); poly([[3, -80], [14, -50], [4, -52]], "#fff4d9", 3);
   }
-  // руки
+  // arms
   const arm = (x1, y1, x2, y2) => {
     for (const [c, w] of [[INK, 23], ["#8e4fa8", 15]]) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); }
     oval(x2, y2, 9, 9, "#f7c9a3", 3);
@@ -716,13 +716,13 @@ function drawGranny() {
     arm(-32, -100, -56, -128 + Math.sin(clock * 22) * 7);
     arm(32, -100, 62, granny.state === "throw" ? -100 : -72);
   } else { arm(-32, -100, -48, -62); arm(32, -100, 48, -62); }
-  // голова в хустці
+  // head in a headscarf
   oval(0, -140, 38, 36, "#d8343f");
   if (front) {
     poly([[-8, -104], [-24, -88], [-4, -96]], "#d8343f", 3); poly([[8, -104], [24, -88], [4, -96]], "#d8343f", 3);
     oval(0, -135, 28, 27, "#f7c9a3", 3);
     shape("#e9e4ee", () => { ctx.moveTo(-24, -148); ctx.quadraticCurveTo(0, -168, 24, -148); ctx.quadraticCurveTo(0, -152, -24, -148); }, 2.5);
-    // бабуся стежить очима за котом
+    // Granny follows the cat with her eyes
     const lookX = clamp((cat.x - x) / 90, -4, 4);
     for (const s of [-1, 1]) {
       oval(s * 11, -137, 9.5, 9.5, "#fff", 3);
@@ -749,7 +749,7 @@ function drawGranny() {
   }
 }
 
-// світло на підлозі, коли бабуся дивиться
+// light on the floor while Granny is watching
 function drawGaze() {
   if (granny.turn < 0.5) return;
   ctx.fillStyle = granny.state === "look" ? "rgba(255,214,60,.38)" : "rgba(216,52,63,.25)";
@@ -778,13 +778,13 @@ function drawStars() {
   }
 }
 
-// ===== ЕФЕКТИ ТА ЗВУКИ =====
+// ===== EFFECTS AND SOUNDS =====
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let audio = null, soundOn = true, shake = 0;
-let floats = [];                       // «+3», що злітають угору
-const talk = { cat: null, granny: null }; // хмаринки з репліками
+let floats = [];                       // "+3" texts that float up
+const talk = { cat: null, granny: null }; // speech bubbles
 
-// звуки створюємо самі, без файлів: нота від однієї висоти до іншої
+// we make the sounds ourselves, without files: a note sliding from one pitch to another
 function beep(from, to, seconds, type = "sine", volume = 0.15, delay = 0) {
   if (!audio || !soundOn) return;
   const t = audio.currentTime + delay, tone = audio.createOscillator(), gain = audio.createGain();
@@ -796,7 +796,7 @@ function beep(from, to, seconds, type = "sine", volume = 0.15, delay = 0) {
   tone.connect(gain).connect(audio.destination);
   tone.start(t); tone.stop(t + seconds);
 }
-// звук перемикають дві кнопки: на панелі та в меню; вибір зберігаємо в браузері
+// two buttons toggle the sound: on the panel and in the menu; the choice is saved in the browser
 function setSound(on) {
   soundOn = on;
   $("soundButton").classList.toggle("off", !on);
@@ -883,21 +883,21 @@ function drawEffects() {
   for (const f of floats) { ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = "#ffc83d"; ctx.fillText(f.text, f.x, f.y); }
 }
 
-// ===== РАУНД =====
+// ===== ROUND =====
 let playing = false, timeLeft = ROUND_SECONDS;
 
-// рекорд зберігаємо в пам'яті браузера (якщо він дозволяє)
+// the best score is saved in the browser's memory (if the browser allows it)
 let best = 0;
-function loadBest() {   // беремо більше з двох: інша вкладка могла вже записати кращий рекорд
+function loadBest() {   // take the larger of the two: another tab may have already saved a better score
   try {
     const saved = Number(localStorage.getItem("kit-varenyky-best"));
-    if (Number.isSafeInteger(saved)) best = Math.max(best, saved);   // зіпсоване значення пропускаємо
+    if (Number.isSafeInteger(saved)) best = Math.max(best, saved);   // skip a corrupted value
   } catch {}
 }
 loadBest();
 $("best").textContent = best;
 
-// усе, що стосується раунду, повертаємо на початок (час доби теж, бо він залежить від таймера)
+// reset everything related to the round (the time of day too, because it depends on the timer)
 function resetRound() {
   score = 0; timeLeft = ROUND_SECONDS;
   Object.assign(cat, { x: W / 2, y: H - 60, face: 1, moving: false, carry: [], stun: 0 });
@@ -959,8 +959,8 @@ function updateTimer(dt) {
 }
 $("againButton").addEventListener("click", startRound);
 
-// ===== ВИБІР КОТА =====
-let catChosen = false;   // чи гравець уже колись обирав кота
+// ===== CAT SELECTION =====
+let catChosen = false;   // whether the player has ever chosen a cat
 try {
   const saved = localStorage.getItem("kit-varenyky-cat");
   if (Object.keys(BREEDS).includes(saved)) { breedName = saved; catChosen = true; }
@@ -985,21 +985,21 @@ function chooseCat() {
   $("catScreen").hidden = false;
   catInputs.find(input => input.value === breedName).focus();
 }
-// першого разу спершу показуємо картки, а далі граємо обраним котом одразу
+// the first time, show the cards first; after that, start right away with the chosen cat
 $("startButton").addEventListener("click", () => catChosen ? startRound() : chooseCat());
 $("menuCatButton").addEventListener("click", chooseCat);
 $("otherCatButton").addEventListener("click", chooseCat);
 $("catForm").addEventListener("submit", e => { e.preventDefault(); saveCat(); startRound(); });
-const progress = () => 1 - timeLeft / ROUND_SECONDS;   // 0 — початок раунду, 1 — кінець
+const progress = () => 1 - timeLeft / ROUND_SECONDS;   // 0 - start of the round, 1 - end
 
-// ===== ПАУЗА =====
+// ===== PAUSE =====
 let paused = false;
 
 function setPause(on) {
-  if (!playing || paused === on) return;   // пауза можлива лише під час раунду
+  if (!playing || paused === on) return;   // pausing is only possible during a round
   paused = on;
-  if (!on) $("exitScreen").hidden = true;   // гра йде далі — вікно виходу зникає
-  $("pauseButton").setAttribute("aria-label", on ? "Продовжити" : "Пауза");   // це і є текст підказки
+  if (!on) $("exitScreen").hidden = true;   // the game goes on, so the exit window disappears
+  $("pauseButton").setAttribute("aria-label", on ? "Продовжити" : "Пауза");   // this is also the tooltip text
   document.body.classList.toggle("paused", on);
   if (on) drawPortrait($("pauseCat"), breedName, true);
   if (audio) (on ? audio.suspend() : audio.resume()).catch(() => {});
@@ -1007,16 +1007,16 @@ function setPause(on) {
 $("pauseButton").addEventListener("click", () => setPause(!paused));
 $("pauseScreen").addEventListener("click", () => setPause(false));
 addEventListener("keydown", e => {
-  // e.code — це місце клавіші, тому P працює і в українській розкладці
+  // e.code is the physical key position, so P also works with the Ukrainian keyboard layout
   if (e.code === "KeyP" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) setPause(!paused);
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { keys.clear(); finger = null; setPause(true); }
 });
 
-// ===== МЕНЮ =====
+// ===== MENU =====
 function showMenu() {
-  if (audio) { audio.close().catch(() => {}); audio = null; }   // обриваємо недограні звуки
+  if (audio) { audio.close().catch(() => {}); audio = null; }   // cut off sounds that are still playing
   setPause(false);
   playing = false;
   resetRound();
@@ -1035,13 +1035,13 @@ $("continueButton").addEventListener("click", () => setPause(false));
 $("exitButton").addEventListener("click", showMenu);
 $("endMenuButton").addEventListener("click", showMenu);
 
-// ===== ЗАХИСТ ВІД ВИПАДКОВИХ ПОДВІЙНИХ НАТИСКАНЬ =====
-// щойно вікно з'явилося, його кнопки мить не реагують: друге натискання призначалося попередньому вікну
+// ===== PROTECTION AGAINST ACCIDENTAL DOUBLE CLICKS =====
+// when a window has just appeared, its buttons briefly don't respond: the second click was meant for the previous window
 const SCREEN_GUARD_MS = 400;
 let screenShownAt = -Infinity, guardTimer = 0;
 const screenWatcher = new MutationObserver(() => {
   screenShownAt = performance.now();
-  stage.classList.add("guarded");   // поки діє захист, кнопки бліді
+  stage.classList.add("guarded");   // the buttons are pale while the protection is active
   clearTimeout(guardTimer);
   guardTimer = setTimeout(() => stage.classList.remove("guarded"), SCREEN_GUARD_MS);
 });
@@ -1049,12 +1049,12 @@ for (const screen of document.querySelectorAll(".screen")) screenWatcher.observe
 stage.addEventListener("click", e => {
   if (e.target.closest(".screen") && performance.now() - screenShownAt < SCREEN_GUARD_MS) { e.preventDefault(); e.stopPropagation(); }
 }, true);
-// утримання Enter чи пробілу — це одне натискання, а не багато
+// holding Enter or Space counts as one press, not many
 addEventListener("keydown", e => {
   if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault();
 }, true);
 
-// ===== ГОЛОВНИЙ ЦИКЛ: багато разів на секунду рахуємо і малюємо =====
+// ===== MAIN LOOP: update and draw many times per second =====
 function update(dt) {
   cat.stun = Math.max(0, cat.stun - dt);
   moveCat(dt);
@@ -1070,7 +1070,7 @@ function draw() {
   drawKitchen();
   drawGaze();
   const statue = watching() && !cat.moving && cat.stun <= 0;
-  // що нижче на екрані, те ближче до нас — малюємо його пізніше
+  // whatever is lower on the screen is closer to us, so draw it later
   const things = [{ y: WALL + 48, paint: drawGranny }, { y: cat.y, paint: () => { drawCat(statue); drawCarried(); } }, { y: basketPlace().y, paint: drawBasket }];
   for (const s of SPOTS) {
     if (s.golden) drawGoldenDish(s);
