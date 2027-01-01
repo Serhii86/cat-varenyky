@@ -1,6 +1,6 @@
-# Кіт і вареники (The Cat and the Varenyky)
+# Cat & Varenyky (Кіт і вареники)
 
-A fun browser game: a cat steals varenyky (Ukrainian dumplings) while Granny isn't looking. The game itself is in Ukrainian.
+A fun browser game: a cat steals varenyky (Ukrainian dumplings) while Granny isn't looking. The game is available in Ukrainian and English.
 
 **Play:** https://serhii86.github.io/cat-varenyky/
 
@@ -12,7 +12,7 @@ A fun browser game: a cat steals varenyky (Ukrainian dumplings) while Granny isn
 - **Move while she is watching:** a slipper comes flying, and you lose the varenyky you were carrying.
 - **Pause:** the paw button or the P key.
 
-A round lasts 60 seconds. You can choose one of three cats.
+A round lasts 60 seconds. You can choose one of three cats, and switch the language (UA / EN) in the main menu.
 
 ## Run it yourself
 
