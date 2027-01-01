@@ -65,6 +65,16 @@
     background: rgba(58, 31, 61, .55);
   }
   .screen[hidden] { display: none; }
+  /* пауза: затемнена кухня — це одна велика кнопка «продовжити» */
+  #pauseScreen {
+    position: absolute; inset: 0; width: 100%; padding: 0; border: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    font-family: inherit; font-size: clamp(44px, 15vmin, 88px); font-weight: bold; line-height: 1.1; color: var(--cream); background: rgba(58, 31, 61, .45);
+    text-shadow: 0 4px 0 var(--ink), 0 0 10px var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  body.paused #pauseScreen { display: flex; }
+  #exitScreen:not([hidden]) ~ #pauseScreen { display: none; }  /* вікно виходу важливіше за напис */
+  #pauseScreen:focus-visible { outline-offset: -6px; }
+  #pauseCat { width: clamp(130px, 48vmin, 300px); touch-action: manipulation; }
   .card {
     margin: auto; width: min(440px, 100%); padding: 20px 22px; text-align: center;
     background: var(--cream); border: 5px solid var(--ink); border-radius: 22px; box-shadow: 0 8px 0 var(--ink);
@@ -81,6 +91,9 @@
   }
   .big:hover { background: #ffd970; }
   .big:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+  /* вікно щойно з'явилося, і кнопки ще не діють: вони блідіші й не вдавлюються */
+  .guarded .big { opacity: .55; }
+  .guarded .big:active { transform: none; box-shadow: 0 5px 0 var(--ink); }
   .big.second { background: #fff; font-size: 18px; }
   .big.second:hover { background: #ffeec2; }
   #catScreen .card { width: min(640px, 100%); }
@@ -149,6 +162,7 @@
       <button class="big second" id="exitButton">Вийти в меню</button>
     </div>
   </section>
+  <button id="pauseScreen" type="button" aria-label="Пауза. Продовжити гру">Пауза<canvas id="pauseCat" width="600" height="432" aria-hidden="true"></canvas></button>
   <section class="screen" id="catScreen" hidden>
     <form class="card" id="catForm">
       <h1 id="catTitle">Оберіть кота</h1>
@@ -289,11 +303,14 @@ function setFinger(e) {
   finger = { id: e.pointerId, x: (e.clientX - box.left) / scale, y: (e.clientY - box.top) / scale };
 }
 canvas.addEventListener("pointerdown", e => {
-  if (finger) return;
+  if (finger || e.button !== 0) return;   // 0 — ліва кнопка мишки або дотик
   try { canvas.setPointerCapture(e.pointerId); } catch {}
   setFinger(e);
 });
-canvas.addEventListener("pointermove", e => { if (finger && finger.id === e.pointerId) setFinger(e); });
+canvas.addEventListener("pointermove", e => {
+  if (!finger || finger.id !== e.pointerId) return;
+  if (e.buttons & 1) setFinger(e); else finger = null;   // ліву кнопку вже відпустили — кіт зупиняється
+});
 for (const type of ["pointerup", "pointercancel"])
   canvas.addEventListener(type, e => { if (finger && finger.id === e.pointerId) finger = null; });
 
@@ -465,8 +482,8 @@ function drawCat(statue) {
   drawCatFigure({ x: cat.x, y: cat.y, face: cat.face, moving: cat.moving, dizzy: cat.stun > 0 && granny.state !== "throw", statue, breed: BREEDS[breedName] });
 }
 
-// still — нерухомий портрет для карток
-function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, breed }) {
+// still — нерухомий портрет для карток, asleep — кіт лежить і спить
+function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, asleep, breed }) {
   const run = moving ? clock * 18 : 0;
   const fur = statue ? "#c9c6cf" : breed.fur, light = statue ? "#e6e4ea" : breed.light, dark = statue ? "#a5a1ad" : breed.dark;
   const eyes = statue ? "#fff" : breed.eyes;
@@ -482,11 +499,12 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, bre
   const wag = statue || still ? 0 : Math.sin(clock * 5) * 10;
   for (const [color, width] of [[INK, breed.tail + 7], [fur, breed.tail]]) {
     ctx.beginPath(); ctx.moveTo(-24, -20);
-    ctx.quadraticCurveTo(-56, -22, -46 + wag, -62);
+    if (asleep) ctx.quadraticCurveTo(-46, -4, -62, -16);
+    else ctx.quadraticCurveTo(-56, -22, -46 + wag, -62);
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.stroke();
   }
   // лапи, тулуб
-  for (const [x, phase] of [[-18, 0], [-6, 2], [10, 3.1], [22, 5]])
+  for (const [x, phase] of asleep ? [] : [[-18, 0], [-6, 2], [10, 3.1], [22, 5]])
     oval(x + Math.sin(run + phase) * (moving ? 8 : 0), -5, 8, 7, light, 3);
   const bodyY = -6 - bodyH;
   oval(0, bodyY, bodyW, bodyH, fur);
@@ -499,7 +517,8 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, bre
   // шиншила: кінчики шерсті на спині темніші
   if (breed.tipped) marks([[-28, -36, -30, -32], [-22, -42, -24, -36], [-15, -45, -17, -39], [-8, -46, -10, -40], [-22, -31, -24, -27], [-14, -34, -16, -29], [-6, -35, -8, -30]], 2.5);
   // голова
-  ctx.translate(20, -52);
+  if (asleep) for (const x of [14, 44]) oval(x, -5, 11, 7, light, 3);   // голова лежить на лапках
+  ctx.translate(asleep ? 28 : 20, asleep ? -29 : -52);
   if (breed.ears === "up") {
     poly([[-23, -8], [-21, -38], [-4, -20]], fur);
     poly([[23, -8], [21, -38], [4, -20]], fur);
@@ -529,7 +548,8 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, bre
     oval(4, 13, 5, 6, "#d8343f", 3);
   } else {
     const blink = !statue && !still && clock % 3 < 0.12;
-    for (const x of [-9, 13]) {
+    if (asleep) for (const x of [-9, 13]) shape(null, () => ctx.arc(x, -6, 7, 0.15 * Math.PI, 0.85 * Math.PI), 3.5);
+    else for (const x of [-9, 13]) {
       oval(x, -4, 8, blink ? 1 : 9, eyes, 3);
       if (!blink) oval(x + (statue ? 0 : 2), -3, 3.5, 5, INK, 0);
     }
@@ -540,15 +560,15 @@ function drawCatFigure({ x: atX, y: atY, face, moving, dizzy, statue, still, bre
   ctx.restore();
 }
 
-// портрет кота на окремому маленькому полотні (картка вибору або фінал)
-function drawPortrait(target, name) {
+// портрет кота на окремому маленькому полотні (картка вибору, фінал або пауза)
+function drawPortrait(target, name, asleep = false) {
   const gameCtx = ctx;
   ctx = target.getContext("2d");
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, target.width, target.height);
   ctx.lineJoin = ctx.lineCap = "round";
   ctx.scale(target.width / 150, target.width / 150);
-  drawCatFigure({ x: 70, y: 100, face: 1, still: true, breed: BREEDS[name] });
+  drawCatFigure({ x: asleep ? 76 : 70, y: 100, face: 1, still: true, asleep, breed: BREEDS[name] });
   ctx = gameCtx;
 }
 
@@ -981,9 +1001,11 @@ function setPause(on) {
   if (!on) $("exitScreen").hidden = true;   // гра йде далі — вікно виходу зникає
   $("pauseButton").setAttribute("aria-label", on ? "Продовжити" : "Пауза");   // це і є текст підказки
   document.body.classList.toggle("paused", on);
+  if (on) drawPortrait($("pauseCat"), breedName, true);
   if (audio) (on ? audio.suspend() : audio.resume()).catch(() => {});
 }
 $("pauseButton").addEventListener("click", () => setPause(!paused));
+$("pauseScreen").addEventListener("click", () => setPause(false));
 addEventListener("keydown", e => {
   // e.code — це місце клавіші, тому P працює і в українській розкладці
   if (e.code === "KeyP" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) setPause(!paused);
@@ -1016,8 +1038,13 @@ $("endMenuButton").addEventListener("click", showMenu);
 // ===== ЗАХИСТ ВІД ВИПАДКОВИХ ПОДВІЙНИХ НАТИСКАНЬ =====
 // щойно вікно з'явилося, його кнопки мить не реагують: друге натискання призначалося попередньому вікну
 const SCREEN_GUARD_MS = 400;
-let screenShownAt = -Infinity;
-const screenWatcher = new MutationObserver(() => { screenShownAt = performance.now(); });
+let screenShownAt = -Infinity, guardTimer = 0;
+const screenWatcher = new MutationObserver(() => {
+  screenShownAt = performance.now();
+  stage.classList.add("guarded");   // поки діє захист, кнопки бліді
+  clearTimeout(guardTimer);
+  guardTimer = setTimeout(() => stage.classList.remove("guarded"), SCREEN_GUARD_MS);
+});
 for (const screen of document.querySelectorAll(".screen")) screenWatcher.observe(screen, { attributes: true, attributeFilter: ["hidden"] });
 stage.addEventListener("click", e => {
   if (e.target.closest(".screen") && performance.now() - screenShownAt < SCREEN_GUARD_MS) { e.preventDefault(); e.stopPropagation(); }
