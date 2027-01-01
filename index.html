@@ -92,10 +92,16 @@
   .big:hover { background: #ffd970; }
   .big:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
   /* the window has just appeared and its buttons don't work yet: they are paler and don't press in */
-  .guarded .big { opacity: .55; }
+  .guarded .big, .guarded #languages button { opacity: .55; }
   .guarded .big:active { transform: none; box-shadow: 0 5px 0 var(--ink); }
   .big.second { background: #fff; font-size: 18px; }
   .big.second:hover { background: #ffeec2; }
+  #languages { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
+  #languages button {
+    min-width: 52px; height: 44px; font: inherit; font-size: 17px; font-weight: bold; color: var(--ink); background: #fff;
+    border: 3px solid var(--ink); border-radius: 12px; cursor: pointer; touch-action: manipulation;
+  }
+  #languages button[aria-pressed="true"] { background: #c9efe9; box-shadow: inset 0 0 0 3px var(--teal); }
   #catScreen .card { width: min(640px, 100%); }
   .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border: 0; padding: 0; min-width: 0; }
   .catCard {
@@ -126,63 +132,64 @@
 </head>
 <body>
 <header id="hud">
-  <div class="stat">Рахунок<b id="score">0</b></div>
-  <div class="stat" id="timeBox">Час<b id="time">60</b></div>
-  <div class="stat">Рекорд<b id="best">0</b></div>
+  <div class="stat"><span data-text="score"></span><b id="score">0</b></div>
+  <div class="stat" id="timeBox"><span data-text="time"></span><b id="time">60</b></div>
+  <div class="stat"><span data-text="best"></span><b id="best">0</b></div>
   <div id="buttons">
     <!-- the paw drawings are added by the code in the "PAW BUTTONS" section -->
-    <button id="menuButton" aria-label="Меню" hidden></button>
-    <button id="pauseButton" aria-label="Пауза" hidden></button>
-    <button id="soundButton" aria-label="Вимкнути звук"></button>
+    <button id="menuButton" data-label="menu" hidden></button>
+    <button id="pauseButton" data-label="pause" hidden></button>
+    <button id="soundButton"></button>
   </div>
 </header>
 <main id="stage">
-  <canvas id="canvas" role="img" aria-label="Кухня: кіт краде вареники за спиною в бабусі"></canvas>
+  <canvas id="canvas" role="img" data-label="kitchen"></canvas>
   <section class="screen" id="startScreen">
     <div class="card">
-      <h1>Кіт і вареники</h1>
-      <p>Крадіть вареники, поки бабуся не бачить!</p>
+      <div id="languages" role="group" data-label="language"></div>
+      <h1 data-text="title"></h1>
+      <p data-text="subtitle"></p>
       <ul>
-        <li><b>Рух:</b> стрілки, а на телефоні ведіть пальцем.</li>
-        <li><b>Бали:</b> хапайте вареники й несіть у кошик.</li>
-        <li><b>Побачили «!»:</b> завмріть. Ви статуетка.</li>
-        <li><b>Ворухнулися:</b> прилетить капець.</li>
+        <li><b data-text="moveTitle"></b> <span data-text="move"></span></li>
+        <li><b data-text="pointsTitle"></b> <span data-text="points"></span></li>
+        <li><b data-text="freezeTitle"></b> <span data-text="freeze"></span></li>
+        <li><b data-text="caughtTitle"></b> <span data-text="caught"></span></li>
       </ul>
-      <canvas id="menuCat" width="300" height="216" role="img" aria-label="Ваш кіт"></canvas>
-      <button class="big" id="startButton" autofocus>Красти!</button>
-      <button class="big second" id="menuCatButton">Змінити кота</button>
+      <canvas id="menuCat" width="300" height="216" role="img" data-label="yourCat"></canvas>
+      <button class="big" id="startButton" data-text="steal" autofocus></button>
+      <button class="big second" id="menuCatButton" data-text="changeCat"></button>
       <button class="big second" id="menuSoundButton"></button>
     </div>
   </section>
   <section class="screen" id="exitScreen" role="dialog" aria-modal="true" aria-labelledby="exitTitle" aria-describedby="exitText" hidden>
     <div class="card">
-      <h1 id="exitTitle">Вийти в меню?</h1>
-      <p id="exitText">Рахунок цього раунду не збережеться</p>
-      <button class="big" id="continueButton">Продовжити гру</button>
-      <button class="big second" id="exitButton">Вийти в меню</button>
+      <h1 id="exitTitle" data-text="exitTitle"></h1>
+      <p id="exitText" data-text="exitText"></p>
+      <button class="big" id="continueButton" data-text="keepPlaying"></button>
+      <button class="big second" id="exitButton" data-text="quit"></button>
     </div>
   </section>
-  <button id="pauseScreen" type="button" aria-label="Пауза. Продовжити гру">Пауза<canvas id="pauseCat" width="600" height="432" aria-hidden="true"></canvas></button>
+  <button id="pauseScreen" type="button" data-label="pausedLabel"><span data-text="paused"></span><canvas id="pauseCat" width="600" height="432" aria-hidden="true"></canvas></button>
   <section class="screen" id="catScreen" hidden>
     <form class="card" id="catForm">
-      <h1 id="catTitle">Оберіть кота</h1>
+      <h1 id="catTitle" data-text="chooseCat"></h1>
       <fieldset class="cats" aria-labelledby="catTitle">
-        <label class="catCard"><input type="radio" name="breed" value="common"><canvas width="300" height="216" aria-hidden="true"></canvas>Звичайний</label>
-        <label class="catCard"><input type="radio" name="breed" value="scottish"><canvas width="300" height="216" aria-hidden="true"></canvas>Шотландський віслоухий</label>
-        <label class="catCard"><input type="radio" name="breed" value="british"><canvas width="300" height="216" aria-hidden="true"></canvas>Британський</label>
+        <label class="catCard"><input type="radio" name="breed" value="common"><canvas width="300" height="216" aria-hidden="true"></canvas><span data-text="common"></span></label>
+        <label class="catCard"><input type="radio" name="breed" value="scottish"><canvas width="300" height="216" aria-hidden="true"></canvas><span data-text="scottish"></span></label>
+        <label class="catCard"><input type="radio" name="breed" value="british"><canvas width="300" height="216" aria-hidden="true"></canvas><span data-text="british"></span></label>
       </fieldset>
-      <button class="big">Грати!</button>
+      <button class="big" data-text="play"></button>
     </form>
   </section>
   <section class="screen" id="endScreen" hidden>
     <div class="card">
       <h1 id="endTitle"></h1>
-      <canvas id="finalCat" width="300" height="216" role="img" aria-label="Ваш кіт"></canvas>
+      <canvas id="finalCat" width="300" height="216" role="img" data-label="yourCat"></canvas>
       <p id="finalScore"></p>
       <p id="endText"></p>
-      <button class="big" id="againButton">Ще раз!</button>
-      <button class="big second" id="otherCatButton">Інший кіт</button>
-      <button class="big second" id="endMenuButton">Меню</button>
+      <button class="big" id="againButton" data-text="again"></button>
+      <button class="big second" id="otherCatButton" data-text="otherCat"></button>
+      <button class="big second" id="endMenuButton" data-text="menu"></button>
     </div>
   </section>
 </main>
@@ -195,6 +202,97 @@ const ROUND_SECONDS = 60;   // how long a round lasts
 const CAT_SPEED = 340;      // cat speed
 const MAX_CARRY = 5;        // how many varenyky the cat can carry
 const STUN_SECONDS = 2;     // how long the cat "sees stars"
+
+// ===== TEXTS: everything the player can read or hear =====
+// To add a language, copy the whole "en" block, rename it (for example "pl") and translate it.
+// The name is the browser's language code; "button" is the caption on the language switch.
+const TEXTS = {
+  uk: {
+    button: "UA",
+    title: "Кіт і вареники", subtitle: "Крадіть вареники, поки бабуся не бачить!",
+    moveTitle: "Рух:", move: "стрілки, а на телефоні ведіть пальцем.",
+    pointsTitle: "Бали:", points: "хапайте вареники й несіть у кошик.",
+    freezeTitle: "Побачили «!»:", freeze: "завмріть. Ви статуетка.",
+    caughtTitle: "Ворухнулися:", caught: "прилетить капець.",
+    steal: "Красти!", changeCat: "Змінити кота", soundIsOn: "Звук: увімкнено", soundIsOff: "Звук: вимкнено",
+    score: "Рахунок", time: "Час", best: "Рекорд",
+    menu: "Меню", pause: "Пауза", resume: "Продовжити", mute: "Вимкнути звук", unmute: "Увімкнути звук",
+    paused: "Пауза", exitTitle: "Вийти в меню?", exitText: "Рахунок цього раунду не збережеться",
+    keepPlaying: "Продовжити гру", quit: "Вийти в меню",
+    chooseCat: "Оберіть кота", common: "Звичайний", scottish: "Шотландський віслоухий", british: "Британський", play: "Грати!",
+    finalScore: n => `Рахунок: ${n}`, newBest: n => `Новий рекорд: ${n}!`,
+    again: "Ще раз!", otherCat: "Інший кіт",
+    // final titles, from the lowest score to the highest
+    ranks: [
+      ["Чесний кіт", "Жодного вареника! Бабуся пишається, а живіт бурчить."],
+      ["Кіт-стажер", "Перекусили. Тепер можна й подумати про обід."],
+      ["Пухнастий злодюжка", "Бабуся перераховує вареники й нічого не розуміє."],
+      ["Гроза кухні", "Сусідські коти просять у вас автограф."],
+      ["Вареничний барон", "Бабуся вже ліпить другу партію. Спеціально для вас."],
+    ],
+    // the cat's lines
+    catStart: "Операція «Вареник»!",
+    catFreeze: ["Я ваза.", "Я статуетка.", "Мене тут нема.", "Я меблі.", "Не дихаю…"],
+    catScared: "Ой-ой…",
+    catHit: ["Няв…", "Бачу зірочки!", "Це був капець.", "За що?!"],
+    catGolden: "Золотий! Мій!", catFull: "Лапи повні!",
+    catSteal: ["Ням!", "Ще теплий!", "Зі сметанкою б…", "Тихенько…"],
+    // Granny's lines
+    grannyLook: ["Хто тут?", "Щось шурхоче…", "Де мої вареники?", "Мишко, це ти?", "Я все чую!"],
+    grannyThrow: ["Ану киш!", "Ах ти ж пухнастий!", "Лови капця!", "Я тобі дам!"],
+    // labels for screen readers
+    kitchen: "Кухня: кіт краде вареники за спиною в бабусі", yourCat: "Ваш кіт", pausedLabel: "Пауза. Продовжити гру", language: "Мова",
+  },
+  en: {
+    button: "EN",
+    title: "Cat & Varenyky", subtitle: "Steal Granny's varenyky (Ukrainian dumplings) while she isn't looking!",
+    moveTitle: "Move:", move: "arrow keys, or drag your finger on a phone.",
+    pointsTitle: "Score:", points: "grab varenyky and take them to the basket.",
+    freezeTitle: "See \"!\"?", freeze: "Freeze! You're a statue.",
+    caughtTitle: "Moved?", caught: "Incoming slipper!",
+    steal: "Steal!", changeCat: "Change cat", soundIsOn: "Sound: on", soundIsOff: "Sound: off",
+    score: "Score", time: "Time", best: "Best",
+    menu: "Menu", pause: "Pause", resume: "Resume", mute: "Mute", unmute: "Unmute",
+    paused: "Paused", exitTitle: "Quit to menu?", exitText: "Your score for this round won't be saved",
+    keepPlaying: "Keep playing", quit: "Quit to menu",
+    chooseCat: "Choose your cat", common: "Tabby", scottish: "Scottish Fold", british: "British Shorthair", play: "Play!",
+    finalScore: n => `Score: ${n}`, newBest: n => `New best: ${n}!`,
+    again: "Play again!", otherCat: "Another cat",
+    // final titles, from the lowest score to the highest
+    ranks: [
+      ["Honest Cat", "Not a single varenyk! Granny is proud, but your tummy is rumbling."],
+      ["Trainee Thief", "A nice little snack. Now, what's for lunch?"],
+      ["Furry Burglar", "Granny keeps recounting the varenyky. It just doesn't add up."],
+      ["Terror of the Kitchen", "The neighborhood cats want your autograph."],
+      ["Varenyky Baron", "Granny is already making a second batch. Just for you."],
+    ],
+    // the cat's lines
+    catStart: "Operation Varenyk!",
+    catFreeze: ["I'm a vase.", "I'm a statue.", "I'm not here.", "I'm furniture.", "Not breathing…"],
+    catScared: "Uh-oh…",
+    catHit: ["Meow…", "I'm seeing stars!", "Well, I slippered up.", "What did I do?!"],
+    catGolden: "Golden! Mine!", catFull: "Paws full!",
+    catSteal: ["Yum!", "Still warm!", "Needs sour cream…", "Sneaky, sneaky…"],
+    // Granny's lines
+    grannyLook: ["Who's there?", "I hear rustling…", "Where are my varenyky?", "Is that you, little mouse?", "I can hear you!"],
+    grannyThrow: ["Shoo!", "Why, you furry rascal!", "Catch this slipper!", "I'll teach you!"],
+    // labels for screen readers
+    kitchen: "Kitchen: a cat steals varenyky behind Granny's back", yourCat: "Your cat", pausedLabel: "Paused. Resume game", language: "Language",
+  },
+};
+
+// the player's saved choice comes first, then the browser's language, then English
+function firstLanguage() {
+  const known = code => Object.keys(TEXTS).includes(code);
+  try {
+    const saved = localStorage.getItem("kit-varenyky-lang");
+    if (known(saved)) return saved;
+  } catch {}
+  const browser = (navigator.language || "").toLowerCase().split("-")[0];
+  return known(browser) ? browser : "en";
+}
+let language = firstLanguage();
+let words = TEXTS[language];   // all texts in the current language
 
 const INK = "#3a1f3d";
 const WALL = 210;           // wall height in the drawing
@@ -800,8 +898,8 @@ function beep(from, to, seconds, type = "sine", volume = 0.15, delay = 0) {
 function setSound(on) {
   soundOn = on;
   $("soundButton").classList.toggle("off", !on);
-  $("soundButton").setAttribute("aria-label", on ? "Вимкнути звук" : "Увімкнути звук");
-  $("menuSoundButton").textContent = on ? "Звук: увімкнено" : "Звук: вимкнено";
+  $("soundButton").setAttribute("aria-label", on ? words.mute : words.unmute);
+  $("menuSoundButton").textContent = on ? words.soundIsOn : words.soundIsOff;
 }
 function toggleSound() {
   setSound(!soundOn);
@@ -820,31 +918,31 @@ function onStart() {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     audio.resume();
   } catch {}
-  say("cat", "Операція «Вареник»!");
+  say("cat", words.catStart);
   beep(500, 900, 0.2, "triangle");
 }
 function onGranny(state) {
   if (state === "warn") { beep(700, 950, 0.12, "square", 0.05); beep(700, 950, 0.12, "square", 0.05, 0.16); }
   if (state === "look") {
-    say("granny", pick(["Хто тут?", "Щось шурхоче…", "Де мої вареники?", "Мишко, це ти?", "Я все чую!"]));
-    if (!cat.moving && cat.stun <= 0) say("cat", pick(["Я ваза.", "Я статуетка.", "Мене тут нема.", "Я меблі.", "Не дихаю…"]));
+    say("granny", pick(words.grannyLook));
+    if (!cat.moving && cat.stun <= 0) say("cat", pick(words.catFreeze));
   }
   if (state === "throw") {
-    say("granny", pick(["Ану киш!", "Ах ти ж пухнастий!", "Лови капця!", "Я тобі дам!"]), 1.8);
-    say("cat", "Ой-ой…", 0.4);
+    say("granny", pick(words.grannyThrow), 1.8);
+    say("cat", words.catScared, 0.4);
     beep(900, 250, 0.45, "sawtooth", 0.05);
   }
   if (state === "angry") {
-    say("cat", pick(["Няв…", "Бачу зірочки!", "Це був капець.", "За що?!"]), 1.6);
+    say("cat", pick(words.catHit), 1.6);
     shake = 0.3;
     beep(160, 45, 0.25, "square", 0.2);
     beep(800, 350, 0.5, "triangle", 0.12, 0.2);
   }
 }
 function onSteal(spot) {
-  if (spot.golden) say("cat", "Золотий! Мій!");
-  else if (cat.carry.length === MAX_CARRY) say("cat", "Лапи повні!");
-  else if (Math.random() < 0.3) say("cat", pick(["Ням!", "Ще теплий!", "Зі сметанкою б…", "Тихенько…"]), 1);
+  if (spot.golden) say("cat", words.catGolden);
+  else if (cat.carry.length === MAX_CARRY) say("cat", words.catFull);
+  else if (Math.random() < 0.3) say("cat", pick(words.catSteal), 1);
   const pitch = 350 + cat.carry.length * 80;
   beep(pitch, pitch * 1.6, 0.12, "triangle");
 }
@@ -930,14 +1028,9 @@ function endRound() {
     $("best").textContent = best;
     try { localStorage.setItem("kit-varenyky-best", best); } catch {}
   }
-  const [title, text] =
-    score === 0 ? ["Чесний кіт", "Жодного вареника! Бабуся пишається, а живіт бурчить."] :
-    score < 10 ? ["Кіт-стажер", "Перекусили. Тепер можна й подумати про обід."] :
-    score < 20 ? ["Пухнастий злодюжка", "Бабуся перераховує вареники й нічого не розуміє."] :
-    score < 32 ? ["Гроза кухні", "Сусідські коти просять у вас автограф."] :
-                 ["Вареничний барон", "Бабуся вже ліпить другу партію. Спеціально для вас."];
+  const [title, text] = words.ranks[score === 0 ? 0 : score < 10 ? 1 : score < 20 ? 2 : score < 32 ? 3 : 4];
   $("endTitle").textContent = title;
-  $("finalScore").textContent = record ? `Новий рекорд: ${score}!` : `Рахунок: ${score}`;
+  $("finalScore").textContent = record ? words.newBest(score) : words.finalScore(score);
   $("endText").textContent = text;
   $("timeBox").classList.remove("hurry");
   drawPortrait($("finalCat"), breedName);
@@ -999,7 +1092,7 @@ function setPause(on) {
   if (!playing || paused === on) return;   // pausing is only possible during a round
   paused = on;
   if (!on) $("exitScreen").hidden = true;   // the game goes on, so the exit window disappears
-  $("pauseButton").setAttribute("aria-label", on ? "Продовжити" : "Пауза");   // this is also the tooltip text
+  $("pauseButton").setAttribute("aria-label", on ? words.resume : words.pause);   // this is also the tooltip text
   document.body.classList.toggle("paused", on);
   if (on) drawPortrait($("pauseCat"), breedName, true);
   if (audio) (on ? audio.suspend() : audio.resume()).catch(() => {});
@@ -1034,6 +1127,29 @@ $("menuButton").addEventListener("click", () => {
 $("continueButton").addEventListener("click", () => setPause(false));
 $("exitButton").addEventListener("click", showMenu);
 $("endMenuButton").addEventListener("click", showMenu);
+
+// ===== LANGUAGE =====
+// the switch is only in the main menu, so there is no round or pause in progress here
+function setLanguage(code) {
+  language = code;
+  words = TEXTS[code];
+  document.documentElement.lang = code;
+  document.title = words.title;
+  for (const el of document.querySelectorAll("[data-text]")) el.textContent = words[el.dataset.text];
+  for (const el of document.querySelectorAll("[data-label]")) el.setAttribute("aria-label", words[el.dataset.label]);
+  for (const button of $("languages").children) button.setAttribute("aria-pressed", button.lang === code);
+  setSound(soundOn);   // the sound captions depend on both the language and the sound state
+}
+for (const code of Object.keys(TEXTS)) {
+  const button = document.createElement("button");
+  button.type = "button"; button.lang = code; button.textContent = TEXTS[code].button;
+  button.addEventListener("click", () => {
+    setLanguage(code);
+    try { localStorage.setItem("kit-varenyky-lang", code); } catch {}
+  });
+  $("languages").append(button);
+}
+setLanguage(language);
 
 // ===== PROTECTION AGAINST ACCIDENTAL DOUBLE CLICKS =====
 // when a window has just appeared, its buttons briefly don't respond: the second click was meant for the previous window
